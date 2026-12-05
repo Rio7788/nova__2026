@@ -68,29 +68,35 @@
 
   <main id="main-content">
     <!-- ======================================================================
-         HERO SECTION (TEXT FIRST ON MOBILE, CUTAWAY 3D DIORAMA AFTER ON MOBILE / SIDE-BY-SIDE ON DESKTOP)
+         HERO SECTION
+         Mobile order: Headline -> Kicker -> 3D Cutaway -> Description -> CTAs -> Meta
          ====================================================================== -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1
             class="h1 hero-headline"
-            aria-label="Play Without Limits. Watch Without Distractions."
+            aria-label="BIG SCREEN, BIGGER NIGHTS."
           >
-            <span class="hero-headline__placeholder" aria-hidden="true">Play Without Limits.<br />Watch Without Distractions.</span>
+            <span class="hero-headline__placeholder" aria-hidden="true"><span class="hero-line-1">BIG SCREEN,</span><br /><span class="hero-line-2">BIGGER NIGHTS.</span></span>
             <span id="hero-typed" class="hero-headline__typed" aria-hidden="true"></span>
           </h1>
-          <p class="hero-lead reveal-after-type" style="--reveal-delay: 140ms;">
+
+          <p class="hero-kicker reveal-after-type" style="--reveal-delay: 0ms;">
+            BADULLA CONSOLE &amp; MOVIE LOUNGE
+          </p>
+
+          <p class="hero-lead reveal-after-type" style="--reveal-delay: 200ms;">
             One of Badulla&rsquo;s original gaming spots—rebuilt with dedicated console bays and sound-isolated private movie pods for squads, couples, and solo sessions.
           </p>
 
-          <div class="hero-ctas reveal-after-type" style="--reveal-delay: 240ms;">
+          <div class="hero-ctas reveal-after-type" style="--reveal-delay: 300ms;">
             <a href="booking.html" class="btn btn-primary">Book Now</a>
             <a href="games.html" class="btn btn-frost-outline">Explore Games</a>
             <a href="movies.html" class="btn btn-frost-outline">Explore Movies</a>
           </div>
 
-          <div class="hero-meta reveal-after-type" style="--reveal-delay: 340ms;">
+          <div class="hero-meta reveal-after-type" style="--reveal-delay: 390ms;">
             <div><strong>2 Zones</strong> &middot; Gaming &amp; Private Cinema</div>
             <div><strong>Badulla Town</strong> &middot; Walk-in &amp; Pre-Book</div>
             <div><strong>Zero Wait</strong> &middot; Instant Slot Check</div>
@@ -98,7 +104,7 @@
         </div>
 
         <!-- 4G-Friendly 3D CSS Diorama Cutaway Visual -->
-        <div class="hero-visual reveal-after-type" style="--reveal-delay: 0ms;">
+        <div class="hero-visual reveal-after-type" style="--reveal-delay: 90ms;">
           <div id="diorama-stage" class="diorama-stage" aria-label="Interactive 3D view of Nova Zone cutaway lounge">
             <div class="diorama-float">
               <div class="diorama-frame">
@@ -381,38 +387,47 @@
         });
       }
 
-      // 2. Smooth Headline Typewriter (~1.5s) + Post-Typing Sequential Reveal
+      // 2. Smooth 2-Line Stacked Typewriter (~1.4s) + Post-Typing Reveal Trigger
       var typedEl = document.getElementById("hero-typed");
       if (typedEl) {
         document.documentElement.classList.add("js-hero-sequence");
 
-        var line1 = "Play Without Limits.";
-        var line2 = "Watch Without Distractions.";
+        var line1 = "BIG SCREEN,";
+        var line2 = "BIGGER NIGHTS.";
         var fullText = line1 + "\n" + line2;
         var charIndex = 0;
 
         var renderHeadline = function (count) {
           var partial = fullText.slice(0, count);
           var breakIndex = partial.indexOf("\n");
+
           if (breakIndex === -1) {
-            typedEl.textContent = partial;
+            typedEl.innerHTML = '<span class="hero-line-1">' + partial + "</span>";
           } else {
-            typedEl.innerHTML = partial.slice(0, breakIndex) + "<br />" + partial.slice(breakIndex + 1);
+            typedEl.innerHTML =
+              '<span class="hero-line-1">' +
+              partial.slice(0, breakIndex) +
+              '</span><br /><span class="hero-line-2">' +
+              partial.slice(breakIndex + 1) +
+              "</span>";
           }
         };
 
-        window.setTimeout(function () {
-          var timer = window.setInterval(function () {
-            charIndex += 1;
-            renderHeadline(charIndex);
+        var typeNextChar = function () {
+          charIndex += 1;
+          renderHeadline(charIndex);
 
-            if (charIndex >= fullText.length) {
-              window.clearInterval(timer);
-              typedEl.classList.add("is-done");
-              document.documentElement.classList.add("is-hero-ready");
-            }
-          }, 32); // 48 chars * 32ms = ~1.54s
-        }, 80);
+          if (charIndex >= fullText.length) {
+            typedEl.classList.add("is-done");
+            document.documentElement.classList.add("is-hero-ready");
+            return;
+          }
+
+          var delay = fullText.charAt(charIndex - 1) === "\n" ? 160 : 38;
+          window.setTimeout(typeNextChar, delay);
+        };
+
+        window.setTimeout(typeNextChar, 90);
       }
 
       // 3. Scroll-Reveal Observer for Below-the-Fold Sections
