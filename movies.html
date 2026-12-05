@@ -1,0 +1,1360 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="theme-color" content="#0A0E17" />
+  <title>Private Cinema | Nova Zone — Badulla</title>
+  <meta
+    name="description"
+    content="Private 2.5-hour movie screening packages for 1, 2, 4, or 8 people with a curated cinema library at Nova Zone, Badulla."
+  />
+
+  <!-- Lightweight Icon Font for Movie Card Emblems -->
+  <link
+    rel="stylesheet"
+    href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css"
+  />
+
+  <style>
+    /* ========================================================================
+       1. NOVA ZONE MOVIES DESIGN TOKENS
+       ======================================================================== */
+    :root {
+      /* Backgrounds & Surfaces */
+      --bg-midnight: #0A0E17;
+      --bg-elevated: #111827;
+      --bg-glass: rgba(17, 24, 39, 0.88);
+
+      /* Typography & Borders */
+      --text-frost: #DCE3EE;
+      --text-slate: #94A3B8;
+      --border-frost: rgba(220, 227, 238, 0.18);
+
+      /* Accents: Cinema Red Primary + Electric Cyan Navigation/System */
+      --accent-red: #FF2A54;
+      --accent-red-hover: #E62248;
+      --accent-red-tint: rgba(255, 42, 84, 0.14);
+      --accent-red-glow: rgba(255, 42, 84, 0.28);
+
+      --accent-cyan: #00E5FF;
+      --accent-cyan-hover: #00CBE6;
+      --accent-cyan-tint: rgba(0, 229, 255, 0.14);
+
+      /* Layout & Motion */
+      --font-sans: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --radius-sm: 0.5rem;
+      --radius-md: 0.875rem;
+      --radius-lg: 1.25rem;
+      --container-max: 72rem;
+      --transition-fast: 180ms cubic-bezier(0.2, 0.8, 0.2, 1);
+    }
+
+    /* ========================================================================
+       2. RESET & 4G MOBILE-FIRST BASE
+       ======================================================================== */
+    *,
+    *::before,
+    *::after {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+      -webkit-text-size-adjust: 100%;
+    }
+
+    body {
+      background-color: var(--bg-midnight);
+      color: var(--text-frost);
+      font-family: var(--font-sans);
+      font-size: 1rem;
+      line-height: 1.55;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input {
+      font: inherit;
+      color: inherit;
+      background: none;
+      border: none;
+    }
+
+    button {
+      cursor: pointer;
+    }
+
+    :focus-visible {
+      outline: 2px solid var(--accent-cyan);
+      outline-offset: 3px;
+    }
+
+    .container {
+      width: 92%;
+      max-width: var(--container-max);
+      margin-inline: auto;
+    }
+
+    .section {
+      padding-block: clamp(2.5rem, 6vw, 4.5rem);
+    }
+
+    /* ========================================================================
+       3. LIGHTWEIGHT ENTRANCE & SCROLL REVEAL
+       ======================================================================== */
+    .reveal-on-load {
+      opacity: 0;
+      transform: translateY(14px);
+      animation: nzRevealUp 0.45s ease-out var(--reveal-delay, 0ms) forwards;
+    }
+
+    @keyframes nzRevealUp {
+      from {
+        opacity: 0;
+        transform: translateY(14px);
+      }
+      to {
+        opacity: 1;
+        transform: translateY(0);
+      }
+    }
+
+    .has-scroll-reveal .reveal-on-scroll {
+      opacity: 0;
+      transform: translateY(14px);
+      transition:
+        opacity 0.45s ease-out var(--reveal-delay, 0ms),
+        transform 0.45s ease-out var(--reveal-delay, 0ms),
+        border-color var(--transition-fast),
+        box-shadow var(--transition-fast);
+    }
+
+    .has-scroll-reveal .reveal-on-scroll.is-visible {
+      opacity: 1;
+      transform: translateY(0);
+    }
+
+    /* ========================================================================
+       4. HEADER & MOBILE NAVIGATION (ELECTRIC CYAN SYSTEM ACCENTS)
+       ======================================================================== */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background-color: rgba(10, 14, 23, 0.92);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border-bottom: 1px solid var(--border-frost);
+    }
+
+    .header-inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      min-height: 4.25rem;
+    }
+
+    .brand {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.65rem;
+      font-weight: 800;
+      font-size: 1.15rem;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-mark {
+      width: 2.1rem;
+      height: 2.1rem;
+      border-radius: 0.5rem;
+      background-color: var(--text-frost);
+      color: var(--bg-midnight);
+      display: grid;
+      place-items: center;
+      font-weight: 900;
+      font-size: 0.95rem;
+      border-bottom: 3px solid var(--accent-cyan);
+    }
+
+    .brand-sub {
+      display: block;
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--text-slate);
+      line-height: 1;
+    }
+
+    .nav-desktop {
+      display: none;
+      align-items: center;
+      gap: 1.75rem;
+    }
+
+    .nav-link {
+      font-size: 0.92rem;
+      font-weight: 600;
+      color: var(--text-slate);
+      transition: color var(--transition-fast);
+    }
+
+    .nav-link:hover,
+    .nav-link[aria-current="page"] {
+      color: var(--text-frost);
+    }
+
+    .nav-link[aria-current="page"] {
+      box-shadow: inset 0 -2px 0 var(--accent-cyan);
+      padding-bottom: 0.2rem;
+    }
+
+    .header-actions {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .header-book-btn {
+      padding: 0.58rem 0.95rem;
+      font-size: 0.85rem;
+    }
+
+    .menu-toggle {
+      width: 2.5rem;
+      height: 2.5rem;
+      border: 1px solid var(--border-frost);
+      border-radius: var(--radius-sm);
+      display: grid;
+      place-items: center;
+      color: var(--text-frost);
+    }
+
+    .nav-mobile {
+      border-top: 1px solid var(--border-frost);
+      background-color: var(--bg-midnight);
+      padding-block: 1rem 1.25rem;
+    }
+
+    .nav-mobile[hidden] {
+      display: none;
+    }
+
+    .nav-mobile__list {
+      list-style: none;
+      display: grid;
+      gap: 0.4rem;
+    }
+
+    .nav-mobile__link {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.75rem 0.85rem;
+      border-radius: var(--radius-sm);
+      font-weight: 600;
+      background-color: rgba(220, 227, 238, 0.04);
+    }
+
+    .nav-mobile__link[aria-current="page"] {
+      border-left: 3px solid var(--accent-cyan);
+      background-color: var(--accent-cyan-tint);
+    }
+
+    @media (min-width: 48rem) {
+      .nav-desktop {
+        display: flex;
+      }
+      .menu-toggle,
+      .nav-mobile {
+        display: none !important;
+      }
+      .header-book-btn {
+        padding: 0.65rem 1.15rem;
+        font-size: 0.9rem;
+      }
+    }
+
+    /* ========================================================================
+       5. BUTTONS & TYPOGRAPHY
+       ======================================================================== */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      padding: 0.85rem 1.35rem;
+      border-radius: var(--radius-sm);
+      font-size: 0.95rem;
+      font-weight: 700;
+      transition: transform var(--transition-fast), background-color var(--transition-fast), border-color var(--transition-fast), color var(--transition-fast), box-shadow var(--transition-fast);
+      white-space: nowrap;
+    }
+
+    .btn:active {
+      transform: translateY(1px);
+    }
+
+    .btn-sm {
+      padding: 0.65rem 1rem;
+      font-size: 0.86rem;
+    }
+
+    .btn-cinema {
+      background-color: var(--accent-red);
+      color: var(--bg-midnight);
+      box-shadow: 0 6px 20px -8px var(--accent-red-glow);
+    }
+
+    .btn-cinema:hover {
+      background-color: var(--accent-red-hover);
+      box-shadow: 0 8px 24px -6px rgba(255, 42, 84, 0.45);
+    }
+
+    .btn-cyan {
+      background-color: var(--accent-cyan);
+      color: var(--bg-midnight);
+    }
+
+    .btn-cyan:hover {
+      background-color: var(--accent-cyan-hover);
+    }
+
+    .btn-frost-outline {
+      border: 1.5px solid var(--border-frost);
+      color: var(--text-frost);
+      background-color: rgba(220, 227, 238, 0.04);
+    }
+
+    .btn-frost-outline:hover {
+      border-color: var(--accent-red);
+      color: var(--accent-red);
+      background-color: var(--accent-red-tint);
+    }
+
+    .section-header {
+      display: grid;
+      gap: 0.65rem;
+      max-width: 42rem;
+      margin-bottom: 2rem;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent-red);
+    }
+
+    .eyebrow-cyan {
+      color: var(--accent-cyan);
+    }
+
+    .section-title {
+      font-size: clamp(1.85rem, 5vw, 2.9rem);
+      line-height: 1.1;
+      letter-spacing: -0.025em;
+      font-weight: 800;
+      color: var(--text-frost);
+    }
+
+    .section-subtitle {
+      font-size: clamp(0.95rem, 2.2vw, 1.08rem);
+      color: var(--text-slate);
+    }
+
+    /* ========================================================================
+       6. PRIVATE CINEMA PRICING PACKAGES (4 TIERS)
+       ======================================================================== */
+    .pricing-grid-4 {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 34rem) {
+      .pricing-grid-4 {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 64rem) {
+      .pricing-grid-4 {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .pricing-card {
+      position: relative;
+      background-color: var(--bg-glass);
+      border: 1.5px solid var(--border-frost);
+      border-radius: var(--radius-lg);
+      padding: 1.4rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.35rem;
+      transition: border-color var(--transition-fast), box-shadow var(--transition-fast), transform var(--transition-fast);
+    }
+
+    .pricing-card:hover {
+      border-color: rgba(255, 42, 84, 0.55);
+      transform: translateY(-2px);
+    }
+
+    .pricing-card.featured {
+      border-color: var(--accent-red);
+      box-shadow: 0 0 28px -8px var(--accent-red-glow);
+    }
+
+    .pricing-badge {
+      position: absolute;
+      top: -0.75rem;
+      right: 1.1rem;
+      background-color: var(--accent-red);
+      color: var(--bg-midnight);
+      font-size: 0.7rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.26rem 0.7rem;
+      border-radius: 999px;
+    }
+
+    .tier-kicker {
+      display: block;
+      font-size: 0.74rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-red);
+      font-weight: 700;
+    }
+
+    .tier-title {
+      font-size: 1.4rem;
+      font-weight: 800;
+      margin-top: 0.25rem;
+      color: var(--text-frost);
+    }
+
+    .movie-price-big {
+      font-size: 1.9rem;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text-frost);
+      margin-top: 0.55rem;
+    }
+
+    .movie-meta-list {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      margin-top: 1rem;
+      padding-top: 0.9rem;
+      border-top: 1px solid var(--border-frost);
+      font-size: 0.88rem;
+      color: var(--text-slate);
+    }
+
+    .movie-meta-list li {
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .movie-meta-list i {
+      color: var(--accent-red);
+      width: 1rem;
+      text-align: center;
+      flex-shrink: 0;
+    }
+
+    /* ========================================================================
+       7. SEARCH & FILTER TOOLBAR + FEATURED MOVIES GRID
+       ======================================================================== */
+    .catalog-toolbar {
+      display: grid;
+      gap: 1rem;
+      margin-bottom: 1.75rem;
+      padding: 1rem;
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-frost);
+      border-radius: var(--radius-md);
+    }
+
+    @media (min-width: 48rem) {
+      .catalog-toolbar {
+        grid-template-columns: 1fr auto;
+        align-items: center;
+      }
+    }
+
+    .search-box {
+      position: relative;
+      display: flex;
+      align-items: center;
+    }
+
+    .search-box i {
+      position: absolute;
+      left: 0.9rem;
+      color: var(--accent-red);
+      font-size: 0.9rem;
+      pointer-events: none;
+    }
+
+    .search-input {
+      width: 100%;
+      padding: 0.7rem 0.9rem 0.7rem 2.4rem;
+      border-radius: var(--radius-sm);
+      background-color: var(--bg-midnight);
+      border: 1px solid var(--border-frost);
+      color: var(--text-frost);
+      font-size: 0.92rem;
+      transition: border-color var(--transition-fast);
+    }
+
+    .search-input::placeholder {
+      color: var(--text-slate);
+      opacity: 0.8;
+    }
+
+    .search-input:focus {
+      outline: none;
+      border-color: var(--accent-red);
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.45rem;
+    }
+
+    .filter-pill {
+      padding: 0.45rem 0.85rem;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+      border: 1px solid var(--border-frost);
+      color: var(--text-slate);
+      background-color: rgba(220, 227, 238, 0.04);
+      transition: background-color var(--transition-fast), color var(--transition-fast), border-color var(--transition-fast);
+    }
+
+    .filter-pill:hover {
+      border-color: var(--accent-red);
+      color: var(--text-frost);
+    }
+
+    .filter-pill.is-active {
+      background-color: var(--accent-red);
+      border-color: var(--accent-red);
+      color: var(--bg-midnight);
+    }
+
+    .media-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.15rem;
+    }
+
+    @media (min-width: 32rem) {
+      .media-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 56rem) {
+      .media-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    @media (min-width: 72rem) {
+      .media-grid {
+        grid-template-columns: repeat(4, 1fr);
+      }
+    }
+
+    .media-card {
+      background-color: var(--bg-elevated);
+      border: 1px solid var(--border-frost);
+      border-radius: var(--radius-md);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      transition: transform var(--transition-fast), border-color var(--transition-fast), box-shadow var(--transition-fast);
+    }
+
+    .media-card[hidden] {
+      display: none;
+    }
+
+    .media-card:hover {
+      transform: translateY(-3px);
+      border-color: var(--accent-red);
+      box-shadow: 0 12px 28px -10px var(--accent-red-glow);
+    }
+
+    .poster-art {
+      position: relative;
+      padding: 1.1rem;
+      min-height: 13.5rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      background:
+        radial-gradient(circle at 80% 20%, rgba(255, 42, 84, 0.18), transparent 62%),
+        linear-gradient(165deg, #161422 0%, #0A0E17 100%);
+      border-bottom: 1px solid var(--border-frost);
+    }
+
+    .poster-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.4rem;
+    }
+
+    .poster-tag {
+      font-size: 0.68rem;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: 999px;
+      background-color: rgba(10, 14, 23, 0.85);
+      border: 1px solid rgba(255, 42, 84, 0.4);
+      color: var(--accent-red);
+    }
+
+    .poster-emblem {
+      align-self: center;
+      font-size: 2.55rem;
+      color: var(--accent-red);
+      opacity: 0.9;
+      margin-block: 0.85rem;
+      filter: drop-shadow(0 0 14px rgba(255, 42, 84, 0.3));
+    }
+
+    .poster-title {
+      font-size: 1.08rem;
+      font-weight: 800;
+      line-height: 1.2;
+      color: var(--text-frost);
+    }
+
+    .poster-sub {
+      font-size: 0.8rem;
+      color: var(--text-slate);
+      margin-top: 0.2rem;
+    }
+
+    .media-card-footer {
+      padding: 0.85rem 1rem;
+      background-color: var(--bg-midnight);
+    }
+
+    .empty-state {
+      display: none;
+      text-align: center;
+      padding: 2.5rem 1rem;
+      border: 1px dashed var(--border-frost);
+      border-radius: var(--radius-md);
+      color: var(--text-slate);
+    }
+
+    .empty-state.is-visible {
+      display: block;
+    }
+
+    /* ========================================================================
+       8. CUSTOM MOVIE CONCIERGE NOTICE BOX
+       ======================================================================== */
+    .notice-box {
+      margin-top: 2.25rem;
+      padding: clamp(1.25rem, 3vw, 1.85rem);
+      border-radius: var(--radius-lg);
+      background:
+        radial-gradient(circle at 95% 20%, rgba(255, 42, 84, 0.14), transparent 55%),
+        var(--bg-elevated);
+      border: 1.5px solid rgba(255, 42, 84, 0.38);
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+      justify-content: space-between;
+    }
+
+    @media (min-width: 48rem) {
+      .notice-box {
+        flex-direction: row;
+        align-items: center;
+      }
+    }
+
+    .notice-kicker {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      color: var(--accent-red);
+      font-size: 0.82rem;
+      font-weight: 800;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 0.4rem;
+    }
+
+    .notice-title {
+      font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+      font-weight: 800;
+      color: var(--text-frost);
+      margin-bottom: 0.35rem;
+    }
+
+    .notice-desc {
+      color: var(--text-slate);
+      font-size: 0.94rem;
+      max-width: 40rem;
+    }
+
+    /* ========================================================================
+       9. FOOTER & FLOATING ACTION BUTTON
+       ======================================================================== */
+    .site-footer {
+      background-color: var(--bg-midnight);
+      border-top: 1px solid var(--border-frost);
+      padding-block: 3rem 2rem;
+    }
+
+    .footer-grid {
+      display: grid;
+      gap: 2rem;
+      padding-bottom: 2.25rem;
+      border-bottom: 1px solid var(--border-frost);
+    }
+
+    @media (min-width: 48rem) {
+      .footer-grid {
+        grid-template-columns: 1.5fr 1fr 1fr 1.2fr;
+      }
+    }
+
+    .footer-title {
+      font-size: 0.8rem;
+      font-weight: 800;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--accent-cyan);
+      margin-bottom: 0.85rem;
+    }
+
+    .footer-links {
+      list-style: none;
+      display: grid;
+      gap: 0.55rem;
+      font-size: 0.9rem;
+      color: var(--text-slate);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-cyan);
+    }
+
+    .footer-bottom {
+      padding-top: 1.35rem;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      font-size: 0.82rem;
+      color: var(--text-slate);
+    }
+
+    .floating-action {
+      position: fixed;
+      right: 1rem;
+      bottom: 1rem;
+      z-index: 40;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.78rem 1.15rem;
+      border-radius: 999px;
+      background-color: var(--accent-red);
+      color: var(--bg-midnight);
+      font-weight: 800;
+      font-size: 0.88rem;
+      box-shadow: 0 10px 26px -6px rgba(255, 42, 84, 0.55);
+      transition: transform var(--transition-fast), background-color var(--transition-fast);
+    }
+
+    .floating-action:hover {
+      background-color: var(--accent-red-hover);
+      transform: translateY(-2px);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ========================================================================
+       HEADER
+       ======================================================================== -->
+  <header class="site-header reveal-on-load" style="--reveal-delay: 0ms;">
+    <div class="container header-inner">
+      <a href="index.html" class="brand" aria-label="Nova Zone Home">
+        <span class="brand-mark" aria-hidden="true">NZ</span>
+        <span>
+          NOVA ZONE
+          <span class="brand-sub">Badulla Lounge</span>
+        </span>
+      </a>
+
+      <nav class="nav-desktop" aria-label="Primary navigation">
+        <a href="index.html" class="nav-link">Home</a>
+        <a href="games.html" class="nav-link">Games</a>
+        <a href="movies.html" class="nav-link" aria-current="page">Movies</a>
+        <a href="booking.html" class="nav-link">Booking</a>
+      </nav>
+
+      <div class="header-actions">
+        <a href="booking.html?service=Movie%20Package" class="btn btn-cinema header-book-btn">
+          <i class="fa-solid fa-film" aria-hidden="true"></i> Book Screening
+        </a>
+        <button
+          id="menu-toggle"
+          class="menu-toggle"
+          type="button"
+          aria-expanded="false"
+          aria-controls="mobile-nav"
+          aria-label="Open navigation menu"
+        >
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true">
+            <line x1="3" y1="7" x2="21" y2="7"></line>
+            <line x1="3" y1="12" x2="21" y2="12"></line>
+            <line x1="3" y1="17" x2="21" y2="17"></line>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Navigation Drawer -->
+    <nav id="mobile-nav" class="nav-mobile" aria-label="Mobile navigation" hidden>
+      <div class="container">
+        <ul class="nav-mobile__list">
+          <li><a href="index.html" class="nav-mobile__link">Home <span>&rarr;</span></a></li>
+          <li><a href="games.html" class="nav-mobile__link">PS5 Gaming <span>&rarr;</span></a></li>
+          <li><a href="movies.html" class="nav-mobile__link" aria-current="page">Private Movies <span>&rarr;</span></a></li>
+          <li><a href="booking.html" class="nav-mobile__link">Book a Session <span>&rarr;</span></a></li>
+        </ul>
+      </div>
+    </nav>
+  </header>
+
+  <main id="main-content">
+    <!-- ======================================================================
+         PRIVATE CINEMA PACKAGES (4 TIERS)
+         ====================================================================== -->
+    <section class="section">
+      <div class="container">
+        <div class="section-header reveal-on-load" style="--reveal-delay: 60ms;">
+          <div class="eyebrow">
+            <i class="fa-solid fa-ticket" aria-hidden="true"></i> 2.5 Hours Private Screening &bull; Badulla
+          </div>
+          <h1 class="section-title">Private Cinema Packages</h1>
+          <p class="section-subtitle">
+            Your own theater room, giant screen, surround sound, and plush lounge seating—reserved exclusively for your party.
+          </p>
+        </div>
+
+        <div class="pricing-grid-4">
+          <!-- 1 Person -->
+          <div class="pricing-card reveal-on-load" style="--reveal-delay: 110ms;">
+            <div>
+              <span class="tier-kicker">Solo Screening</span>
+              <h2 class="tier-title">1 Person</h2>
+              <div class="movie-price-big">Rs. 1,200</div>
+              <ul class="movie-meta-list">
+                <li><i class="fa-regular fa-clock" aria-hidden="true"></i> 2.5 Hours Private Access</li>
+                <li><i class="fa-solid fa-couch" aria-hidden="true"></i> Luxury Recliner Comfort</li>
+                <li><i class="fa-solid fa-volume-high" aria-hidden="true"></i> Surround Audio</li>
+              </ul>
+            </div>
+            <a href="booking.html?service=Movie%20Package&people=1%20Person" class="btn btn-frost-outline btn-sm" style="width: 100%;">Book for 1</a>
+          </div>
+
+          <!-- 2 Persons (Popular) -->
+          <div class="pricing-card featured reveal-on-load" style="--reveal-delay: 160ms;">
+            <span class="pricing-badge">Popular</span>
+            <div>
+              <span class="tier-kicker">Couple / Duo</span>
+              <h2 class="tier-title">2 Persons</h2>
+              <div class="movie-price-big">Rs. 2,000</div>
+              <ul class="movie-meta-list">
+                <li><i class="fa-regular fa-clock" aria-hidden="true"></i> 2.5 Hours Private Access</li>
+                <li><i class="fa-solid fa-lock" aria-hidden="true"></i> 100% Private Room</li>
+                <li><i class="fa-solid fa-film" aria-hidden="true"></i> Any Movie Choice</li>
+              </ul>
+            </div>
+            <a href="booking.html?service=Movie%20Package&people=2%20Persons" class="btn btn-cinema btn-sm" style="width: 100%;">Book for 2</a>
+          </div>
+
+          <!-- 4 Persons -->
+          <div class="pricing-card reveal-on-load" style="--reveal-delay: 210ms;">
+            <div>
+              <span class="tier-kicker">Friends / Family</span>
+              <h2 class="tier-title">4 Persons</h2>
+              <div class="movie-price-big">Rs. 3,200</div>
+              <ul class="movie-meta-list">
+                <li><i class="fa-regular fa-clock" aria-hidden="true"></i> 2.5 Hours Private Access</li>
+                <li><i class="fa-solid fa-couch" aria-hidden="true"></i> Spacious Lounge Area</li>
+                <li><i class="fa-solid fa-wifi" aria-hidden="true"></i> Free High-Speed WiFi</li>
+              </ul>
+            </div>
+            <a href="booking.html?service=Movie%20Package&people=4%20Persons" class="btn btn-frost-outline btn-sm" style="width: 100%;">Book for 4</a>
+          </div>
+
+          <!-- 8 Persons -->
+          <div class="pricing-card reveal-on-load" style="--reveal-delay: 260ms;">
+            <div>
+              <span class="tier-kicker">VIP Group Party</span>
+              <h2 class="tier-title">8 Persons</h2>
+              <div class="movie-price-big">Rs. 5,000</div>
+              <ul class="movie-meta-list">
+                <li><i class="fa-regular fa-clock" aria-hidden="true"></i> 2.5 Hours Private Access</li>
+                <li><i class="fa-solid fa-users" aria-hidden="true"></i> Full Lounge Capacity</li>
+                <li><i class="fa-solid fa-star" aria-hidden="true"></i> Custom Movie Ready</li>
+              </ul>
+            </div>
+            <a href="booking.html?service=Movie%20Package&people=8%20Persons" class="btn btn-cyan btn-sm" style="width: 100%;">Book for 8</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ======================================================================
+         FEATURED MOVIES GRID (WITH SEARCH & GENRE FILTER)
+         ====================================================================== -->
+    <section class="section" style="padding-top: 0.5rem;">
+      <div class="container">
+        <div class="section-header reveal-on-scroll">
+          <div class="eyebrow eyebrow-cyan">
+            <i class="fa-solid fa-clapperboard" aria-hidden="true"></i> Now Showing in Private 4K
+          </div>
+          <h2 class="section-title">Featured Movies</h2>
+          <p class="section-subtitle">
+            Select a blockbuster from our ready-to-play cinema vault to pre-fill your screening reservation.
+          </p>
+        </div>
+
+        <!-- Instant Search & Genre Filter Bar -->
+        <div class="catalog-toolbar reveal-on-scroll" style="--reveal-delay: 60ms;">
+          <div class="search-box">
+            <i class="fa-solid fa-magnifying-glass" aria-hidden="true"></i>
+            <input
+              id="movie-search"
+              class="search-input"
+              type="search"
+              placeholder="Search movies (e.g. Interstellar, Batman, Avatar)..."
+              aria-label="Search featured movies"
+            />
+          </div>
+
+          <div class="filter-pills" role="group" aria-label="Filter movies by genre">
+            <button type="button" class="filter-pill is-active" data-filter="all">All (10)</button>
+            <button type="button" class="filter-pill" data-filter="sci-fi">Sci-Fi &amp; Fantasy</button>
+            <button type="button" class="filter-pill" data-filter="action">Action &amp; Hero</button>
+            <button type="button" class="filter-pill" data-filter="thriller">Thriller &amp; Noir</button>
+          </div>
+        </div>
+
+        <div id="movies-grid" class="media-grid">
+          <!-- 1 -->
+          <article class="media-card reveal-on-scroll" data-category="sci-fi" data-title="interstellar 2014 sci-fi christopher nolan epic">
+            <div class="poster-art">
+              <div class="poster-top">
+                <span class="poster-tag">Sci-Fi</span>
+                <span class="poster-tag">2014</span>
+              </div>
+              <i class="fa-solid fa-user-astronaut poster-emblem" aria-hidden="true"></i>
+              <div>
+                <h3 class="poster-title">Interstellar</h3>
+                <p class="poster-sub">Christopher Nolan Epic</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Interstellar%20(2014)" class="btn btn-frost-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 2 -->
+          <article class="media-card reveal-on-scroll" data-category="thriller sci-fi action" data-title="inception 2010 thriller mind-bending action">
+            <div class="poster-art">
+              <div class="poster-top">
+                <span class="poster-tag">Thriller</span>
+                <span class="poster-tag">2010</span>
+              </div>
+              <i class="fa-solid fa-cubes poster-emblem" aria-hidden="true"></i>
+              <div>
+                <h3 class="poster-title">Inception</h3>
+                <p class="poster-sub">Mind-Bending Action</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Inception%20(2010)" class="btn btn-frost-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 3 -->
+          <article class="media-card reveal-on-scroll" data-category="sci-fi" data-title="avatar 2009 fantasy visual spectacle">
+            <div class="poster-art">
+              <div class="poster-top">
+                <span class="poster-tag">Fantasy</span>
+                <span class="poster-tag">2009</span>
+              </div>
+              <i class="fa-solid fa-leaf poster-emblem" aria-hidden="true"></i>
+              <div>
+                <h3 class="poster-title">Avatar</h3>
+                <p class="poster-sub">Visual Spectacle</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Avatar%20(2009)" class="btn btn-frost-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 4 -->
+          <article class="media-card reveal-on-scroll" data-category="action sci-fi" data-title="avengers endgame 2019 marvel blockbuster action">
+            <div class="poster-art">
+              <div class="poster-top">
+                <span class="poster-tag">Action</span>
+                <span class="poster-tag">2019</span>
+              </div>
+              <i class="fa-solid fa-bolt poster-emblem" aria-hidden="true"></i>
+              <div>
+                <h3 class="poster-title">Avengers: Endgame</h3>
+                <p class="poster-sub">Marvel Blockbuster</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Avengers%3A%20Endgame%20(2019)" class="btn btn-frost-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 5 -->
+          <article class="media-card reveal-on-scroll" data-category="action" data-title="spider-man no way home 2021 superhero multiverse action">
+            <div class="poster-art">
+              <div class="poster-top">
+                <span class="poster-tag">Superhero</span>
+                <span class="poster-tag">2021</span>
+              </div>
+              <i class="fa-solid fa-spider poster-emblem" aria-hidden="true"></i>
+              <div>
+                <h3 class="poster-title">Spider-Man: No Way Home</h3>
+                <p class="poster-sub">Multiverse Action</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Spider-Man%3A%20No%20Way%20Home%20(2021)" class="btn btn-frost-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 6 -->
+          <article class="media-card reveal-on-scroll" data-category="sci-fi action" data-title="jurassic world 2015 adventure sci-fi thrill ride">
+            <div class="poster-art">
+              <div class="poster-top">
+                <span class="poster-tag">Adventure</span>
+                <span class="poster-tag">2015</span>
+              </div>
+              <i class="fa-solid fa-paw poster-emblem" aria-hidden="true"></i>
+              <div>
+                <h3 class="poster-title">Jurassic World</h3>
+                <p class="poster-sub">Sci-Fi Thrill Ride</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Jurassic%20World%20(2015)" class="btn btn-frost-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 7 -->
+          <article class="media-card reveal-on-scroll" data-category="action" data-title="top gun maverick 2022 aviation high-octane action">
+            <div class="poster-art">
+              <div class="poster-top">
+                <span class="poster-tag">Aviation</span>
+                <span class="poster-tag">2022</span>
+              </div>
+              <i class="fa-solid fa-jet-fighter poster-emblem" aria-hidden="true"></i>
+              <div>
+                <h3 class="poster-title">Top Gun: Maverick</h3>
+                <p class="poster-sub">High-Octane Action</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Top%20Gun%3A%20Maverick%20(2022)" class="btn btn-frost-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 8 -->
+          <article class="media-card reveal-on-scroll" data-category="sci-fi action" data-title="transformers rise of the beasts 2023 sci-fi blockbuster action">
+            <div class="poster-art">
+              <div class="poster-top">
+                <span class="poster-tag">Sci-Fi</span>
+                <span class="poster-tag">2023</span>
+              </div>
+              <i class="fa-solid fa-microchip poster-emblem" aria-hidden="true"></i>
+              <div>
+                <h3 class="poster-title">Transformers: Rise of the Beasts</h3>
+                <p class="poster-sub">Blockbuster Action</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Transformers%3A%20Rise%20of%20the%20Beasts%20(2023)" class="btn btn-frost-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 9 -->
+          <article class="media-card reveal-on-scroll" data-category="thriller action" data-title="the batman 2022 crime noir mystery action">
+            <div class="poster-art">
+              <div class="poster-top">
+                <span class="poster-tag">Crime Noir</span>
+                <span class="poster-tag">2022</span>
+              </div>
+              <i class="fa-solid fa-mask poster-emblem" aria-hidden="true"></i>
+              <div>
+                <h3 class="poster-title">The Batman</h3>
+                <p class="poster-sub">Mystery Action</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=The%20Batman%20(2022)" class="btn btn-frost-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+
+          <!-- 10 -->
+          <article class="media-card reveal-on-scroll" data-category="thriller action" data-title="mission impossible fallout 2018 espionage spy thriller">
+            <div class="poster-art">
+              <div class="poster-top">
+                <span class="poster-tag">Espionage</span>
+                <span class="poster-tag">2018</span>
+              </div>
+              <i class="fa-solid fa-crosshairs poster-emblem" aria-hidden="true"></i>
+              <div>
+                <h3 class="poster-title">Mission: Impossible &ndash; Fallout</h3>
+                <p class="poster-sub">Spy Thriller</p>
+              </div>
+            </div>
+            <div class="media-card-footer">
+              <a href="booking.html?service=Movie%20Package&title=Mission%3A%20Impossible%20%E2%80%93%20Fallout%20(2018)" class="btn btn-frost-outline btn-sm" style="width: 100%;">Select Movie</a>
+            </div>
+          </article>
+        </div>
+
+        <div id="movies-empty" class="empty-state" role="status">
+          No movies matched your filter. Try clearing the search or request a custom movie below.
+        </div>
+
+        <!-- Custom Movie Request Notice -->
+        <div class="notice-box reveal-on-scroll">
+          <div>
+            <div class="notice-kicker">
+              <i class="fa-solid fa-cloud-arrow-down" aria-hidden="true"></i> Custom Cinema Concierge
+            </div>
+            <h3 class="notice-title">Can&rsquo;t find your movie? Request custom downloads for any movie of your choice!</h3>
+            <p class="notice-desc">
+              Simply type your desired movie title when booking and our team will prepare it in high definition prior to your arrival.
+            </p>
+          </div>
+          <a href="booking.html?service=Movie%20Package&title=Custom%20Movie%20Request%3A%20" class="btn btn-cyan" style="flex-shrink: 0;">
+            <i class="fa-solid fa-wand-magic-sparkles" aria-hidden="true"></i> Request &amp; Book Movie
+          </a>
+        </div>
+
+        <div style="text-align: center; margin-top: 2.5rem;">
+          <a href="booking.html?service=Movie%20Package" class="btn btn-cinema">
+            <i class="fa-regular fa-calendar-check" aria-hidden="true"></i> Proceed to Movie Reservation
+          </a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- ========================================================================
+       NOVA ZONE FOOTER
+       ======================================================================== -->
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-grid reveal-on-scroll">
+        <div>
+          <a href="index.html" class="brand" style="margin-bottom: 0.85rem;">
+            <span class="brand-mark" aria-hidden="true">NZ</span>
+            <span>
+              NOVA ZONE
+              <span class="brand-sub">Badulla &bull; Sri Lanka</span>
+            </span>
+          </a>
+          <p style="font-size: 0.9rem; color: var(--text-slate); max-width: 24rem;">
+            One of Badulla&rsquo;s original gaming and private movie lounges—built for crisp console sessions, closed-door cinema screenings, and effortless booking.
+          </p>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Explore</h3>
+          <ul class="footer-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="games.html">Games Library</a></li>
+            <li><a href="movies.html">Movies Catalog</a></li>
+            <li><a href="booking.html">Book a Slot</a></li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Hours</h3>
+          <ul class="footer-links">
+            <li>Mon &ndash; Fri: 10:00 AM &ndash; 10:00 PM</li>
+            <li>Sat &ndash; Sun: 9:30 AM &ndash; 10:30 PM</li>
+            <li>Poya / Holidays: Call Ahead</li>
+          </ul>
+        </div>
+
+        <div>
+          <h3 class="footer-title">Badulla Desk</h3>
+          <ul class="footer-links">
+            <li>No. XX, Main Street, Badulla</li>
+            <li>
+              <a href="https://wa.me/94770000000" target="_blank" rel="noopener noreferrer">
+                WhatsApp: +94 77 000 0000
+              </a>
+            </li>
+            <li>
+              <a href="https://maps.google.com/?q=Badulla+Sri+Lanka" target="_blank" rel="noopener noreferrer">
+                Directions (Google Maps)
+              </a>
+            </li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="footer-bottom reveal-on-scroll" style="--reveal-delay: 80ms;">
+        <span>&copy; <span id="year"></span> Nova Zone Badulla. All rights reserved.</span>
+        <span>Built for fast 4G mobile access.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Floating Quick Book Button -->
+  <a href="booking.html?service=Movie%20Package" class="floating-action" aria-label="Book Nova Zone Private Movie Screening">
+    <i class="fa-brands fa-whatsapp" aria-hidden="true"></i>
+    <span>Book Now</span>
+  </a>
+
+  <!-- ========================================================================
+       VANILLA JAVASCRIPT (WORKS ON BOTH file:// AND HTTPS)
+       ======================================================================== -->
+  <script>
+    (function () {
+      // 1. Mobile Navigation Toggle
+      var menuToggle = document.getElementById("menu-toggle");
+      var mobileNav = document.getElementById("mobile-nav");
+
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener("click", function () {
+          var isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+          menuToggle.setAttribute("aria-expanded", String(!isOpen));
+          mobileNav.hidden = isOpen;
+        });
+      }
+
+      // 2. Instant Movie Search & Genre Filter
+      var searchInput = document.getElementById("movie-search");
+      var filterButtons = document.querySelectorAll(".filter-pill");
+      var movieCards = document.querySelectorAll("#movies-grid .media-card");
+      var emptyState = document.getElementById("movies-empty");
+      var activeFilter = "all";
+
+      var applyMovieFilters = function () {
+        var query = searchInput ? searchInput.value.trim().toLowerCase() : "";
+        var visibleCount = 0;
+
+        movieCards.forEach(function (card) {
+          var category = card.getAttribute("data-category") || "";
+          var titleText = card.getAttribute("data-title") || "";
+          var matchesFilter = activeFilter === "all" || category.indexOf(activeFilter) !== -1;
+          var matchesSearch = !query || titleText.indexOf(query) !== -1;
+          var show = matchesFilter && matchesSearch;
+
+          card.hidden = !show;
+          if (show) {
+            visibleCount += 1;
+            card.classList.add("is-visible");
+          }
+        });
+
+        if (emptyState) {
+          emptyState.classList.toggle("is-visible", visibleCount === 0);
+        }
+      };
+
+      if (searchInput) {
+        searchInput.addEventListener("input", applyMovieFilters);
+      }
+
+      filterButtons.forEach(function (btn) {
+        btn.addEventListener("click", function () {
+          activeFilter = btn.getAttribute("data-filter") || "all";
+          filterButtons.forEach(function (item) {
+            item.classList.toggle("is-active", item === btn);
+          });
+          applyMovieFilters();
+        });
+      });
+
+      // 3. Scroll-Reveal Observer
+      var scrollItems = document.querySelectorAll(".reveal-on-scroll");
+      if (scrollItems.length > 0 && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("has-scroll-reveal");
+
+        var observer = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.08,
+            rootMargin: "0px 0px -20px 0px"
+          }
+        );
+
+        scrollItems.forEach(function (el) {
+          observer.observe(el);
+        });
+      }
+
+      // 4. Footer Year
+      var yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+    })();
+  </script>
+</body>
+</html>
