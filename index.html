@@ -17,7 +17,7 @@
   <!-- ========================================================================
        HEADER
        ======================================================================== -->
-  <header class="site-header">
+  <header class="site-header reveal-on-load" style="--reveal-delay: 0ms;">
     <div class="container header-inner">
       <a href="index.html" class="brand" aria-label="Nova Zone Home">
         <span class="brand-mark" aria-hidden="true">NZ</span>
@@ -73,21 +73,25 @@
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <h1 class="h1">
-            Play Without Limits.<br />
-            Watch Without Distractions.
+          <h1
+            class="h1 hero-headline reveal-on-load"
+            style="--reveal-delay: 80ms;"
+            aria-label="Play Without Limits. Watch Without Distractions."
+          >
+            <span class="hero-headline__placeholder" aria-hidden="true">Play Without Limits.<br />Watch Without Distractions.</span>
+            <span id="hero-typed" class="hero-headline__typed" aria-hidden="true"></span>
           </h1>
-          <p class="hero-lead">
+          <p class="hero-lead reveal-on-load" style="--reveal-delay: 240ms;">
             One of Badulla&rsquo;s original gaming spots—rebuilt with dedicated console bays and sound-isolated private movie pods for squads, couples, and solo sessions.
           </p>
 
-          <div class="hero-ctas">
+          <div class="hero-ctas reveal-on-load" style="--reveal-delay: 320ms;">
             <a href="booking.html" class="btn btn-primary">Book Now</a>
             <a href="games.html" class="btn btn-frost-outline">Explore Games</a>
             <a href="movies.html" class="btn btn-frost-outline">Explore Movies</a>
           </div>
 
-          <div class="hero-meta">
+          <div class="hero-meta reveal-on-load" style="--reveal-delay: 400ms;">
             <div><strong>2 Zones</strong> &middot; Gaming &amp; Private Cinema</div>
             <div><strong>Badulla Town</strong> &middot; Walk-in &amp; Pre-Book</div>
             <div><strong>Zero Wait</strong> &middot; Instant Slot Check</div>
@@ -95,7 +99,7 @@
         </div>
 
         <!-- 4G-Friendly 3D CSS Diorama Cutaway Visual -->
-        <div class="hero-visual">
+        <div class="hero-visual reveal-on-load" style="--reveal-delay: 160ms;">
           <div id="diorama-stage" class="diorama-stage" aria-label="Interactive 3D view of Nova Zone cutaway lounge">
             <div class="diorama-float">
               <div class="diorama-frame">
@@ -131,7 +135,7 @@
          ====================================================================== -->
     <section class="section frost-band" aria-labelledby="experiences-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal-on-scroll">
           <span class="eyebrow">Two Dedicated Worlds</span>
           <h2 id="experiences-heading" class="h2">Choose your zone, browse the catalog, and lock your time.</h2>
           <p class="section-sub">
@@ -140,7 +144,7 @@
         </div>
 
         <div class="portal-grid">
-          <article class="portal-card">
+          <article class="portal-card reveal-on-scroll" style="--reveal-delay: 70ms;">
             <div>
               <span class="portal-tag">Zone 01 &bull; Console &amp; Co-Op</span>
               <h3 class="h3">Next-Gen Gaming Arena</h3>
@@ -156,7 +160,7 @@
             </div>
           </article>
 
-          <article class="portal-card">
+          <article class="portal-card reveal-on-scroll" style="--reveal-delay: 140ms;">
             <div>
               <span class="portal-tag">Zone 02 &bull; Closed-Door Booth</span>
               <h3 class="h3">Private Movie Lounge</h3>
@@ -180,7 +184,7 @@
          ====================================================================== -->
     <section class="section" aria-labelledby="packages-heading">
       <div class="container">
-        <div class="section-head">
+        <div class="section-head reveal-on-scroll">
           <span class="eyebrow">Simple Rates</span>
           <h2 id="packages-heading" class="h2">Transparent lounge packages.</h2>
           <p class="section-sub">
@@ -189,7 +193,7 @@
         </div>
 
         <div class="packages-grid">
-          <article class="pkg-card">
+          <article class="pkg-card reveal-on-scroll" style="--reveal-delay: 60ms;">
             <div>
               <span class="pkg-badge">Gaming</span>
               <h3 class="h3">Solo / Duo Session</h3>
@@ -203,7 +207,7 @@
             <a href="booking.html?package=gaming-duo" class="btn btn-frost-outline">Select Gaming Slot</a>
           </article>
 
-          <article class="pkg-card pkg-card--featured">
+          <article class="pkg-card pkg-card--featured reveal-on-scroll" style="--reveal-delay: 130ms;">
             <div>
               <span class="pkg-badge">Most Popular</span>
               <h3 class="h3">Private Movie Pod</h3>
@@ -217,7 +221,7 @@
             <a href="booking.html?package=private-movie" class="btn btn-dark">Book Private Pod</a>
           </article>
 
-          <article class="pkg-card">
+          <article class="pkg-card reveal-on-scroll" style="--reveal-delay: 200ms;">
             <div>
               <span class="pkg-badge">Squad &amp; Events</span>
               <h3 class="h3">Extended Squad Pass</h3>
@@ -239,7 +243,7 @@
          ====================================================================== -->
     <section class="section location-band" aria-labelledby="location-heading">
       <div class="container location-grid">
-        <div class="location-card">
+        <div class="location-card reveal-on-scroll" style="--reveal-delay: 60ms;">
           <div>
             <span class="eyebrow" style="background: #0A0E17; color: #00E5FF; padding: 0.25rem 0.6rem; border-radius: 999px;">Find Us</span>
             <h2 id="location-heading" class="h2" style="margin-top: 0.75rem;">Right in the heart of Badulla.</h2>
@@ -272,7 +276,7 @@
           </div>
         </div>
 
-        <div class="contact-panel">
+        <div class="contact-panel reveal-on-scroll" style="--reveal-delay: 140ms;">
           <div>
             <span class="eyebrow">Fast Confirmation</span>
             <h3 class="h2" style="margin-top: 0.6rem;">Ready to lock your slot?</h3>
@@ -303,7 +307,7 @@
        ======================================================================== -->
   <footer class="site-footer">
     <div class="container">
-      <div class="footer-grid">
+      <div class="footer-grid reveal-on-scroll">
         <div>
           <a href="index.html" class="brand" style="margin-bottom: 0.85rem;">
             <span class="brand-mark" aria-hidden="true">NZ</span>
@@ -354,7 +358,7 @@
         </div>
       </div>
 
-      <div class="footer-bottom">
+      <div class="footer-bottom reveal-on-scroll" style="--reveal-delay: 80ms;">
         <span>&copy; <span id="year"></span> Nova Zone Badulla. All rights reserved.</span>
         <span>Built for fast 4G mobile access.</span>
       </div>
@@ -362,70 +366,130 @@
   </footer>
 
   <!-- ========================================================================
-       ES6+ JAVASCRIPT
+       VANILLA JAVASCRIPT (WORKS ON BOTH file:// AND HTTPS)
        ======================================================================== -->
-  <script type="module">
-    // 1. Mobile Navigation Toggle
-    const menuToggle = document.getElementById("menu-toggle");
-    const mobileNav = document.getElementById("mobile-nav");
+  <script>
+    (function () {
+      // 1. Mobile Navigation Toggle
+      var menuToggle = document.getElementById("menu-toggle");
+      var mobileNav = document.getElementById("mobile-nav");
 
-    if (menuToggle && mobileNav) {
-      menuToggle.addEventListener("click", () => {
-        const isOpen = menuToggle.getAttribute("aria-expanded") === "true";
-        menuToggle.setAttribute("aria-expanded", String(!isOpen));
-        mobileNav.hidden = isOpen;
-      });
-    }
+      if (menuToggle && mobileNav) {
+        menuToggle.addEventListener("click", function () {
+          var isOpen = menuToggle.getAttribute("aria-expanded") === "true";
+          menuToggle.setAttribute("aria-expanded", String(!isOpen));
+          mobileNav.hidden = isOpen;
+        });
+      }
 
-    // 2. 3D Diorama Interactive Pointer/Touch Tilt + Image Fallback
-    const dioramaStage = document.getElementById("diorama-stage");
-    const dioramaImg = document.getElementById("diorama-img");
-    const dioramaFallback = document.getElementById("diorama-fallback");
+      // 2. Fast Hero Headline Typewriter (~0.7s, zero layout shift)
+      var typedEl = document.getElementById("hero-typed");
+      if (typedEl) {
+        var line1 = "Play Without Limits.";
+        var line2 = "Watch Without Distractions.";
+        var fullText = line1 + "\n" + line2;
+        var charIndex = 0;
 
-    if (dioramaImg && dioramaFallback) {
-      dioramaImg.addEventListener("error", () => {
-        dioramaImg.style.display = "none";
-        dioramaFallback.style.display = "grid";
-      });
-    }
+        var renderHeadline = function (count) {
+          var partial = fullText.slice(0, count);
+          var breakIndex = partial.indexOf("\n");
+          if (breakIndex === -1) {
+            typedEl.textContent = partial;
+          } else {
+            typedEl.innerHTML = partial.slice(0, breakIndex) + "<br />" + partial.slice(breakIndex + 1);
+          }
+        };
 
-    if (dioramaStage) {
-      const MAX_TILT = 6;
+        window.setTimeout(function () {
+          var timer = window.setInterval(function () {
+            charIndex += 1;
+            renderHeadline(charIndex);
 
-      const updateTilt = (clientX, clientY) => {
-        const rect = dioramaStage.getBoundingClientRect();
-        const normX = ((clientX - rect.left) / rect.width - 0.5) * 2;
-        const normY = ((clientY - rect.top) / rect.height - 0.5) * 2;
+            if (charIndex >= fullText.length) {
+              window.clearInterval(timer);
+              window.setTimeout(function () {
+                typedEl.classList.add("is-done");
+              }, 240);
+            }
+          }, 14); // 48 chars * 14ms = ~672ms (~0.7s)
+        }, 80);
+      }
 
-        dioramaStage.classList.add("is-tilting");
-        dioramaStage.style.setProperty("--tilt-x", `${(-normY * MAX_TILT).toFixed(2)}deg`);
-        dioramaStage.style.setProperty("--tilt-y", `${(normX * MAX_TILT).toFixed(2)}deg`);
-      };
+      // 3. Scroll-Reveal Observer for Below-the-Fold Sections
+      var scrollItems = document.querySelectorAll(".reveal-on-scroll");
+      if (scrollItems.length > 0 && "IntersectionObserver" in window) {
+        document.documentElement.classList.add("has-scroll-reveal");
 
-      const resetTilt = () => {
-        dioramaStage.classList.remove("is-tilting");
-        dioramaStage.style.setProperty("--tilt-x", "0deg");
-        dioramaStage.style.setProperty("--tilt-y", "0deg");
-      };
+        var observer = new IntersectionObserver(
+          function (entries, obs) {
+            entries.forEach(function (entry) {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("is-visible");
+                obs.unobserve(entry.target);
+              }
+            });
+          },
+          {
+            threshold: 0.12,
+            rootMargin: "0px 0px -24px 0px"
+          }
+        );
 
-      dioramaStage.addEventListener("pointermove", (event) => {
-        updateTilt(event.clientX, event.clientY);
-      });
+        scrollItems.forEach(function (el) {
+          observer.observe(el);
+        });
+      }
 
-      dioramaStage.addEventListener("pointerdown", (event) => {
-        updateTilt(event.clientX, event.clientY);
-      });
+      // 4. 3D Diorama Interactive Pointer/Touch Tilt + Image Fallback
+      var dioramaStage = document.getElementById("diorama-stage");
+      var dioramaImg = document.getElementById("diorama-img");
+      var dioramaFallback = document.getElementById("diorama-fallback");
 
-      dioramaStage.addEventListener("pointerleave", resetTilt);
-      dioramaStage.addEventListener("pointerup", resetTilt);
-      dioramaStage.addEventListener("pointercancel", resetTilt);
-    }
+      if (dioramaImg && dioramaFallback) {
+        dioramaImg.addEventListener("error", function () {
+          dioramaImg.style.display = "none";
+          dioramaFallback.style.display = "grid";
+        });
+      }
 
-    // 3. Footer Year
-    const yearEl = document.getElementById("year");
-    if (yearEl) {
-      yearEl.textContent = String(new Date().getFullYear());
-    }
+      if (dioramaStage) {
+        var MAX_TILT = 6;
+
+        var updateTilt = function (clientX, clientY) {
+          var rect = dioramaStage.getBoundingClientRect();
+          var normX = ((clientX - rect.left) / rect.width - 0.5) * 2;
+          var normY = ((clientY - rect.top) / rect.height - 0.5) * 2;
+
+          dioramaStage.classList.add("is-tilting");
+          dioramaStage.style.setProperty("--tilt-x", (-normY * MAX_TILT).toFixed(2) + "deg");
+          dioramaStage.style.setProperty("--tilt-y", (normX * MAX_TILT).toFixed(2) + "deg");
+        };
+
+        var resetTilt = function () {
+          dioramaStage.classList.remove("is-tilting");
+          dioramaStage.style.setProperty("--tilt-x", "0deg");
+          dioramaStage.style.setProperty("--tilt-y", "0deg");
+        };
+
+        dioramaStage.addEventListener("pointermove", function (event) {
+          updateTilt(event.clientX, event.clientY);
+        });
+
+        dioramaStage.addEventListener("pointerdown", function (event) {
+          updateTilt(event.clientX, event.clientY);
+        });
+
+        dioramaStage.addEventListener("pointerleave", resetTilt);
+        dioramaStage.addEventListener("pointerup", resetTilt);
+        dioramaStage.addEventListener("pointercancel", resetTilt);
+      }
+
+      // 5. Footer Year
+      var yearEl = document.getElementById("year");
+      if (yearEl) {
+        yearEl.textContent = String(new Date().getFullYear());
+      }
+    })();
   </script>
 </body>
 </html>
