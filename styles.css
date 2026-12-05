@@ -23,6 +23,12 @@
   --accent-cyan-hover: #00CBE6;
   --accent-cyan-tint: rgba(0, 229, 255, 0.14);
 
+  /* Zone Card Glow Accents */
+  --zone-red: #FF2A54;
+  --zone-red-hover: #E62248;
+  --zone-gold: #FFB800;
+  --zone-gold-hover: #E5A600;
+
   /* Typography & Layout */
   --font-sans: "Space Grotesk", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
   --radius-sm: 0.5rem;
@@ -132,7 +138,6 @@ button {
   animation: nzRevealUp 0.5s ease-out var(--reveal-delay, 0ms) forwards;
 }
 
-/* Elements held cleanly hidden until headline typing finishes */
 .js-hero-sequence .reveal-after-type {
   opacity: 0;
   transform: translateY(14px);
@@ -161,7 +166,8 @@ button {
   transition:
     opacity 0.5s ease-out var(--reveal-delay, 0ms),
     transform 0.5s ease-out var(--reveal-delay, 0ms),
-    border-color var(--transition-fast);
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast);
 }
 
 .has-scroll-reveal .reveal-on-scroll.is-visible {
@@ -222,7 +228,6 @@ button {
   }
 }
 
-/* Spaced-Out Uppercase Kicker */
 .hero-kicker {
   order: 2;
   font-size: clamp(0.72rem, 2.2vw, 0.85rem);
@@ -233,7 +238,6 @@ button {
   margin-top: -0.25rem;
 }
 
-/* Center hero headline & kicker on mobile viewports only */
 @media (max-width: 768px) {
   .hero-headline,
   .hero-kicker {
@@ -433,7 +437,6 @@ button {
 
 /* ==========================================================================
    HERO SECTION + SHARP, ANIMATED 3D DIORAMA CUTAWAY
-   Mobile order: Headline -> Kicker -> Cutaway Image -> Lead Text -> CTAs -> Meta
    ========================================================================== */
 .hero {
   padding-block: clamp(1.25rem, 4vw, 4.25rem) clamp(2.5rem, 6vw, 4.75rem);
@@ -722,7 +725,7 @@ button {
 }
 
 /* ==========================================================================
-   FROST CONTRAST BAND (30% SECOND SURFACE): EXPERIENCES & PORTALS
+   FROST CONTRAST BAND (30% SECOND SURFACE): 3-ZONE EXPERIENCE CARDS
    ========================================================================== */
 .frost-band {
   background-color: var(--surface-frost);
@@ -748,33 +751,78 @@ button {
   font-size: 1rem;
 }
 
+/* Single column on mobile (<= 768px / < 992px), 3 balanced columns on desktop (>= 992px) */
 .portal-grid {
   display: grid;
-  gap: 1.25rem;
+  grid-template-columns: 1fr;
+  gap: 1.5rem;
 }
 
-@media (min-width: 48rem) {
+@media (min-width: 992px) {
   .portal-grid {
-    grid-template-columns: repeat(2, 1fr);
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.35rem;
   }
 }
 
+/* Base Vertical Zone Card */
 .portal-card {
+  --zone-accent: var(--accent-cyan);
+  --zone-accent-hover: var(--accent-cyan-hover);
+  --zone-border: rgba(0, 229, 255, 0.36);
+  --zone-glow: rgba(0, 229, 255, 0.22);
+
   background-color: var(--bg-midnight);
   color: var(--text-frost);
   border-radius: var(--radius-lg);
-  padding: clamp(1.35rem, 3vw, 2rem);
+  padding: clamp(1.25rem, 2.5vw, 1.75rem);
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  gap: 1.5rem;
-  border: 2px solid transparent;
-  transition: border-color var(--transition-fast), transform var(--transition-fast);
+  gap: 1.35rem;
+  border: 1.5px solid var(--zone-border);
+  box-shadow:
+    0 14px 32px -12px rgba(10, 14, 23, 0.55),
+    0 0 24px -6px var(--zone-glow);
+  transition:
+    border-color var(--transition-fast),
+    box-shadow var(--transition-fast),
+    transform var(--transition-fast);
 }
 
 .portal-card:hover {
-  border-color: var(--accent-cyan);
-  transform: translateY(-2px);
+  border-color: var(--zone-accent);
+  box-shadow:
+    0 18px 38px -12px rgba(10, 14, 23, 0.68),
+    0 0 32px -4px var(--zone-glow);
+  transform: translateY(-3px);
+}
+
+/* Distinct Ambient Glow Themes */
+.portal-card--cyan {
+  --zone-accent: #00E5FF;
+  --zone-accent-hover: #00CBE6;
+  --zone-border: rgba(0, 229, 255, 0.4);
+  --zone-glow: rgba(0, 229, 255, 0.22);
+}
+
+.portal-card--red {
+  --zone-accent: #FF2A54;
+  --zone-accent-hover: #E62248;
+  --zone-border: rgba(255, 42, 84, 0.42);
+  --zone-glow: rgba(255, 42, 84, 0.22);
+}
+
+.portal-card--gold {
+  --zone-accent: #FFB800;
+  --zone-accent-hover: #E5A600;
+  --zone-border: rgba(255, 184, 0, 0.42);
+  --zone-glow: rgba(255, 184, 0, 0.22);
+}
+
+.portal-card__top {
+  display: grid;
+  gap: 0.75rem;
 }
 
 .portal-tag {
@@ -783,22 +831,64 @@ button {
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--accent-cyan);
-  margin-bottom: 0.5rem;
+  color: var(--zone-accent);
+}
+
+/* Rounded Glowing Inner Image Frame */
+.portal-media {
+  position: relative;
+  margin-top: 0.25rem;
+  border-radius: var(--radius-md);
+  overflow: hidden;
+  aspect-ratio: 4 / 3;
+  background-color: var(--bg-midnight-elevated);
+  border: 1.5px solid var(--zone-border);
+  box-shadow:
+    0 0 22px -6px var(--zone-glow),
+    inset 0 0 18px -10px var(--zone-glow);
+}
+
+.portal-media img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.portal-media__fallback {
+  display: none;
+  place-items: center;
+  text-align: center;
+  width: 100%;
+  height: 100%;
+  padding: 1rem;
+  background: radial-gradient(circle at 50% 40%, var(--zone-glow), rgba(10, 14, 23, 0.96) 76%);
+  color: var(--text-frost-dim);
+  font-size: 0.82rem;
+  font-weight: 600;
+}
+
+.portal-media__fallback code {
+  display: inline-block;
+  margin-top: 0.35rem;
+  padding: 0.18rem 0.45rem;
+  border-radius: 0.3rem;
+  background-color: rgba(10, 14, 23, 0.85);
+  color: var(--zone-accent);
+  font-size: 0.75rem;
 }
 
 .portal-list {
   list-style: none;
   display: grid;
   gap: 0.55rem;
-  margin-top: 1rem;
-  font-size: 0.92rem;
+  margin-top: 0.35rem;
+  font-size: 0.9rem;
   color: var(--text-frost-dim);
 }
 
 .portal-list li {
   display: flex;
-  align-items: center;
+  align-items: flex-start;
   gap: 0.55rem;
 }
 
@@ -806,17 +896,27 @@ button {
   content: "";
   width: 0.42rem;
   height: 0.42rem;
+  margin-top: 0.48rem;
   border-radius: 999px;
-  background-color: var(--accent-cyan);
+  background-color: var(--zone-accent);
+  box-shadow: 0 0 8px var(--zone-glow);
   flex-shrink: 0;
 }
 
 .portal-actions {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.65rem;
-  padding-top: 0.75rem;
+  padding-top: 0.85rem;
   border-top: 1px solid var(--border-frost);
+}
+
+.btn-zone {
+  width: 100%;
+  background-color: var(--zone-accent);
+  color: var(--bg-midnight);
+  box-shadow: 0 6px 20px -8px var(--zone-glow);
+}
+
+.btn-zone:hover {
+  background-color: var(--zone-accent-hover);
 }
 
 /* ==========================================================================

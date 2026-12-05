@@ -69,7 +69,6 @@
   <main id="main-content">
     <!-- ======================================================================
          HERO SECTION
-         Mobile order: Headline -> Kicker -> 3D Cutaway -> Description -> CTAs -> Meta
          ====================================================================== -->
     <section class="hero">
       <div class="container hero-grid">
@@ -136,12 +135,12 @@
     </section>
 
     <!-- ======================================================================
-         LOUNGE HIGHLIGHTS & EXPERIENCE PORTALS (NO GAME/MOVIE LISTS HERE)
+         LOUNGE HIGHLIGHTS & 3-ZONE EXPERIENCE CARDS (GAMING, MOVIES, BIRTHDAYS)
          ====================================================================== -->
     <section class="section frost-band" aria-labelledby="experiences-heading">
       <div class="container">
         <div class="section-head reveal-on-scroll">
-          <span class="eyebrow">Two Dedicated Worlds</span>
+          <span class="eyebrow">Three Ways To Experience Nova Zone</span>
           <h2 id="experiences-heading" class="h2">Choose your zone, browse the catalog, and lock your time.</h2>
           <p class="section-sub">
             We keep our catalogs on dedicated pages so you can check availability fast—even on a 4G connection.
@@ -149,35 +148,93 @@
         </div>
 
         <div class="portal-grid">
-          <article class="portal-card reveal-on-scroll" style="--reveal-delay: 70ms;">
-            <div>
+          <!-- CARD 1: GAMING (ELECTRIC CYAN GLOW #00E5FF) -->
+          <article class="portal-card portal-card--cyan reveal-on-scroll" style="--reveal-delay: 60ms;">
+            <div class="portal-card__top">
               <span class="portal-tag">Zone 01 &bull; Console &amp; Co-Op</span>
               <h3 class="h3">Next-Gen Gaming Arena</h3>
+
+              <div class="portal-media">
+                <img
+                  src="images/Gaming.webp"
+                  alt="Next-Gen Gaming Arena cutaway lounge"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="portal-media__fallback" aria-hidden="true">
+                  <span>Gaming Arena Visual<br /><code>images/cutaway-room.webp</code></span>
+                </div>
+              </div>
+
               <ul class="portal-list">
                 <li>High-refresh screens tuned for competitive &amp; couch co-op play</li>
                 <li>Fresh controllers, chilled A/C, and zero background clutter</li>
                 <li>Browse our full playable library before you arrive</li>
               </ul>
             </div>
+
             <div class="portal-actions">
-              <a href="games.html" class="btn btn-primary">Explore Games Library</a>
-              <a href="booking.html?type=gaming" class="btn btn-frost-outline">Book Gaming</a>
+              <a href="games.html" class="btn btn-zone">Explore Games Library</a>
             </div>
           </article>
 
-          <article class="portal-card reveal-on-scroll" style="--reveal-delay: 140ms;">
-            <div>
-              <span class="portal-tag">Zone 02 &bull; Closed-Door Booth</span>
-              <h3 class="h3">Private Movie Lounge</h3>
+          <!-- CARD 2: MOVIES (CINEMA RED GLOW #FF2A54) -->
+          <article class="portal-card portal-card--red reveal-on-scroll" style="--reveal-delay: 140ms;">
+            <div class="portal-card__top">
+              <span class="portal-tag">Zone 02 &bull; Private Cinema</span>
+              <h3 class="h3">Sound-Isolated Movie Pod</h3>
+
+              <div class="portal-media">
+                <img
+                  src="images/movie.webp"
+                  alt="Sound-Isolated Private Movie Pod"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="portal-media__fallback" aria-hidden="true">
+                  <span>3D Movie Pod Placeholder<br /><code>images/movie-pod.webp</code></span>
+                </div>
+              </div>
+
               <ul class="portal-list">
-                <li>Big-screen projection &amp; room-filling sound in complete privacy</li>
-                <li>Comfortable lounge seating for pairs, friends, or small birthdays</li>
-                <li>Preview our curated watchlist or request a screening slot</li>
+                <li>Cinema-grade screen and immersive surround audio for couples or squads</li>
+                <li>Total privacy behind closed doors with plush lounge seating</li>
+                <li>Check curated movies &amp; series ready to stream on arrival</li>
               </ul>
             </div>
+
             <div class="portal-actions">
-              <a href="movies.html" class="btn btn-primary">Explore Movies Catalog</a>
-              <a href="booking.html?type=movie" class="btn btn-frost-outline">Book Movie Pod</a>
+              <a href="movies.html" class="btn btn-zone">Explore Movie Catalog</a>
+            </div>
+          </article>
+
+          <!-- CARD 3: BIRTHDAYS & EVENTS (VIP GOLD GLOW #FFB800) -->
+          <article class="portal-card portal-card--gold reveal-on-scroll" style="--reveal-delay: 220ms;">
+            <div class="portal-card__top">
+              <span class="portal-tag">Zone 03 &bull; Private Celebrations</span>
+              <h3 class="h3">VIP Birthday &amp; Squad Lounge</h3>
+
+              <div class="portal-media">
+                <img
+                  src="images/birthday.webp"
+                  alt="VIP Birthday and Squad Lounge setup"
+                  loading="lazy"
+                  decoding="async"
+                />
+                <div class="portal-media__fallback" aria-hidden="true">
+                  <span>3D Party Setup Placeholder<br /><code>images/birthday-lounge.webp</code></span>
+                </div>
+              </div>
+
+              <ul class="portal-list">
+                <li>Host private birthday surprises, watch parties, and gaming tournaments</li>
+                <li>Flexible seating, custom lighting mood, and outside snacks welcome</li>
+                <li>Reserve the entire lounge space exclusively for your crew</li>
+              </ul>
+            </div>
+
+            <div class="portal-actions">
+              <a href="booking.html?type=birthday" class="btn btn-zone">Book Birthday Slot</a>
             </div>
           </article>
         </div>
@@ -455,7 +512,7 @@
         });
       }
 
-      // 4. 3D Diorama Interactive Pointer/Touch Tilt + Image Fallback
+      // 4. 3D Diorama Interactive Pointer/Touch Tilt + Image Fallbacks
       var dioramaStage = document.getElementById("diorama-stage");
       var dioramaImg = document.getElementById("diorama-img");
       var dioramaFallback = document.getElementById("diorama-fallback");
@@ -466,6 +523,18 @@
           dioramaFallback.style.display = "grid";
         });
       }
+
+      // Clean fallback if Zone 2 / Zone 3 placeholder images are not added yet
+      var zoneImgs = document.querySelectorAll(".portal-media img");
+      zoneImgs.forEach(function (img) {
+        img.addEventListener("error", function () {
+          img.style.display = "none";
+          var fallback = img.nextElementSibling;
+          if (fallback) {
+            fallback.style.display = "grid";
+          }
+        });
+      });
 
       if (dioramaStage) {
         var MAX_TILT = 6;
