@@ -132,6 +132,18 @@ button {
   animation: nzRevealUp 0.5s ease-out var(--reveal-delay, 0ms) forwards;
 }
 
+/* Elements held cleanly hidden until headline typing finishes */
+.js-hero-sequence .reveal-after-type {
+  opacity: 0;
+  transform: translateY(14px);
+  pointer-events: none;
+}
+
+.js-hero-sequence.is-hero-ready .reveal-after-type {
+  pointer-events: auto;
+  animation: nzRevealUp 0.5s ease-out var(--reveal-delay, 0ms) forwards;
+}
+
 @keyframes nzRevealUp {
   from {
     opacity: 0;
@@ -182,7 +194,7 @@ button {
   margin-left: 0.08em;
   vertical-align: -0.05em;
   background-color: var(--accent-cyan);
-  animation: nzCursorBlink 500ms steps(2, start) infinite;
+  animation: nzCursorBlink 520ms steps(2, start) infinite;
   transition: opacity 220ms ease;
 }
 
@@ -199,6 +211,13 @@ button {
   50%,
   100% {
     opacity: 0;
+  }
+}
+
+/* Center hero headline on mobile viewports only */
+@media (max-width: 768px) {
+  .hero-headline {
+    text-align: center;
   }
 }
 
