@@ -15,36 +15,6 @@
 <body>
 
   <!-- ========================================================================
-       TOP LIVE ANNOUNCEMENT BANNER
-       Firebase RTDB / Firestore Hook: settings/banner
-       ======================================================================== -->
-  <aside
-    id="live-banner"
-    class="live-banner"
-    data-banner-key="settings/banner"
-    data-banner-style="frost"
-    role="region"
-    aria-label="Lounge announcement"
-  >
-    <div class="container live-banner__inner">
-      <div class="live-banner__content">
-        <span class="live-dot" aria-hidden="true"></span>
-        <p id="live-banner-msg" class="live-banner__text">
-          Walk-ins &amp; advance slots open today in Badulla — Reserve your booth before peak hours.
-        </p>
-      </div>
-      <button
-        id="live-banner-close"
-        class="live-banner__close"
-        type="button"
-        aria-label="Dismiss announcement"
-      >
-        &times;
-      </button>
-    </div>
-  </aside>
-
-  <!-- ========================================================================
        HEADER
        ======================================================================== -->
   <header class="site-header">
@@ -98,15 +68,14 @@
 
   <main id="main-content">
     <!-- ======================================================================
-         HERO SECTION (SHARP 3D DIORAMA CUTAWAY AT TOP ON MOBILE / ALONGSIDE ON DESKTOP)
+         HERO SECTION (TEXT FIRST ON MOBILE, CUTAWAY 3D DIORAMA AFTER ON MOBILE / SIDE-BY-SIDE ON DESKTOP)
          ====================================================================== -->
     <section class="hero">
       <div class="container hero-grid">
         <div class="hero-copy">
-          <span class="eyebrow">Est. Badulla &bull; Original Gaming &amp; Cinema Spot</span>
           <h1 class="h1">
-            Play Hard.<br />
-            Watch in Private.
+            Play Without Limits.<br />
+            Watch Without Distractions.
           </h1>
           <p class="hero-lead">
             One of Badulla&rsquo;s original gaming spots—rebuilt with dedicated console bays and sound-isolated private movie pods for squads, couples, and solo sessions.
@@ -363,7 +332,7 @@
           <ul class="footer-links">
             <li>Mon &ndash; Fri: 10:00 AM &ndash; 10:00 PM</li>
             <li>Sat &ndash; Sun: 9:30 AM &ndash; 10:30 PM</li>
-            <li>Poya / Holidays: Check Banner</li>
+            <li>Poya / Holidays: Call Ahead</li>
           </ul>
         </div>
 
@@ -408,29 +377,7 @@
       });
     }
 
-    // 2. Live Announcement Banner (settings/banner hydration hook)
-    const bannerEl = document.getElementById("live-banner");
-    const bannerMsgEl = document.getElementById("live-banner-msg");
-    const bannerCloseBtn = document.getElementById("live-banner-close");
-
-    export function applyBannerConfig(config) {
-      if (!bannerEl || !bannerMsgEl || !config) return;
-      if (!config.active) {
-        bannerEl.hidden = true;
-        return;
-      }
-      if (config.message) bannerMsgEl.textContent = config.message;
-      if (config.style) bannerEl.dataset.bannerStyle = config.style;
-      bannerEl.hidden = false;
-    }
-
-    if (bannerCloseBtn && bannerEl) {
-      bannerCloseBtn.addEventListener("click", () => {
-        bannerEl.hidden = true;
-      });
-    }
-
-    // 3. 3D Diorama Interactive Pointer/Touch Tilt + Image Fallback
+    // 2. 3D Diorama Interactive Pointer/Touch Tilt + Image Fallback
     const dioramaStage = document.getElementById("diorama-stage");
     const dioramaImg = document.getElementById("diorama-img");
     const dioramaFallback = document.getElementById("diorama-fallback");
@@ -474,7 +421,7 @@
       dioramaStage.addEventListener("pointercancel", resetTilt);
     }
 
-    // 4. Footer Year
+    // 3. Footer Year
     const yearEl = document.getElementById("year");
     if (yearEl) {
       yearEl.textContent = String(new Date().getFullYear());
