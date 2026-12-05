@@ -74,24 +74,23 @@
       <div class="container hero-grid">
         <div class="hero-copy">
           <h1
-            class="h1 hero-headline reveal-on-load"
-            style="--reveal-delay: 80ms;"
+            class="h1 hero-headline"
             aria-label="Play Without Limits. Watch Without Distractions."
           >
             <span class="hero-headline__placeholder" aria-hidden="true">Play Without Limits.<br />Watch Without Distractions.</span>
             <span id="hero-typed" class="hero-headline__typed" aria-hidden="true"></span>
           </h1>
-          <p class="hero-lead reveal-on-load" style="--reveal-delay: 240ms;">
+          <p class="hero-lead reveal-after-type" style="--reveal-delay: 140ms;">
             One of Badulla&rsquo;s original gaming spots—rebuilt with dedicated console bays and sound-isolated private movie pods for squads, couples, and solo sessions.
           </p>
 
-          <div class="hero-ctas reveal-on-load" style="--reveal-delay: 320ms;">
+          <div class="hero-ctas reveal-after-type" style="--reveal-delay: 240ms;">
             <a href="booking.html" class="btn btn-primary">Book Now</a>
             <a href="games.html" class="btn btn-frost-outline">Explore Games</a>
             <a href="movies.html" class="btn btn-frost-outline">Explore Movies</a>
           </div>
 
-          <div class="hero-meta reveal-on-load" style="--reveal-delay: 400ms;">
+          <div class="hero-meta reveal-after-type" style="--reveal-delay: 340ms;">
             <div><strong>2 Zones</strong> &middot; Gaming &amp; Private Cinema</div>
             <div><strong>Badulla Town</strong> &middot; Walk-in &amp; Pre-Book</div>
             <div><strong>Zero Wait</strong> &middot; Instant Slot Check</div>
@@ -99,7 +98,7 @@
         </div>
 
         <!-- 4G-Friendly 3D CSS Diorama Cutaway Visual -->
-        <div class="hero-visual reveal-on-load" style="--reveal-delay: 160ms;">
+        <div class="hero-visual reveal-after-type" style="--reveal-delay: 0ms;">
           <div id="diorama-stage" class="diorama-stage" aria-label="Interactive 3D view of Nova Zone cutaway lounge">
             <div class="diorama-float">
               <div class="diorama-frame">
@@ -382,9 +381,11 @@
         });
       }
 
-      // 2. Fast Hero Headline Typewriter (~0.7s, zero layout shift)
+      // 2. Smooth Headline Typewriter (~1.5s) + Post-Typing Sequential Reveal
       var typedEl = document.getElementById("hero-typed");
       if (typedEl) {
+        document.documentElement.classList.add("js-hero-sequence");
+
         var line1 = "Play Without Limits.";
         var line2 = "Watch Without Distractions.";
         var fullText = line1 + "\n" + line2;
@@ -407,11 +408,10 @@
 
             if (charIndex >= fullText.length) {
               window.clearInterval(timer);
-              window.setTimeout(function () {
-                typedEl.classList.add("is-done");
-              }, 240);
+              typedEl.classList.add("is-done");
+              document.documentElement.classList.add("is-hero-ready");
             }
-          }, 14); // 48 chars * 14ms = ~672ms (~0.7s)
+          }, 32); // 48 chars * 32ms = ~1.54s
         }, 80);
       }
 
