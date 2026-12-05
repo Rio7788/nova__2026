@@ -104,8 +104,8 @@ button {
 }
 
 .h1 {
-  font-size: clamp(2rem, 6.2vw, 3.65rem);
-  line-height: 1.08;
+  font-size: clamp(2rem, 7.6vw, 4.1rem);
+  line-height: 1.02;
   letter-spacing: -0.03em;
   font-weight: 800;
 }
@@ -169,7 +169,7 @@ button {
   transform: translateY(0);
 }
 
-/* Zero-Layout-Shift Hero Headline Typewriter */
+/* Zero-Layout-Shift Stacked Hero Headline Typewriter */
 .hero-headline {
   position: relative;
 }
@@ -184,6 +184,14 @@ button {
 .hero-headline__typed {
   position: absolute;
   inset: 0;
+}
+
+.hero-line-1 {
+  color: var(--text-frost);
+}
+
+.hero-line-2 {
+  color: var(--accent-cyan);
 }
 
 .hero-headline__typed::after {
@@ -214,9 +222,21 @@ button {
   }
 }
 
-/* Center hero headline on mobile viewports only */
+/* Spaced-Out Uppercase Kicker */
+.hero-kicker {
+  order: 2;
+  font-size: clamp(0.72rem, 2.2vw, 0.85rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--text-frost-dim);
+  margin-top: -0.25rem;
+}
+
+/* Center hero headline & kicker on mobile viewports only */
 @media (max-width: 768px) {
-  .hero-headline {
+  .hero-headline,
+  .hero-kicker {
     text-align: center;
   }
 }
@@ -413,7 +433,7 @@ button {
 
 /* ==========================================================================
    HERO SECTION + SHARP, ANIMATED 3D DIORAMA CUTAWAY
-   Mobile order: H1 -> Cutaway Image -> Lead Text -> CTAs -> Meta
+   Mobile order: Headline -> Kicker -> Cutaway Image -> Lead Text -> CTAs -> Meta
    ========================================================================== */
 .hero {
   padding-block: clamp(1.25rem, 4vw, 4.25rem) clamp(2.5rem, 6vw, 4.75rem);
@@ -435,20 +455,20 @@ button {
 }
 
 .hero-visual {
-  order: 2;
+  order: 3;
   display: grid;
   place-items: center;
 }
 
 .hero-lead {
-  order: 3;
+  order: 4;
   font-size: clamp(0.98rem, 2.2vw, 1.15rem);
   color: var(--text-frost-dim);
   max-width: 36rem;
 }
 
 .hero-ctas {
-  order: 4;
+  order: 5;
   display: flex;
   flex-wrap: wrap;
   gap: 0.75rem;
@@ -471,7 +491,7 @@ button {
 }
 
 .hero-meta {
-  order: 5;
+  order: 6;
   display: flex;
   flex-wrap: wrap;
   gap: 0.85rem 1.65rem;
